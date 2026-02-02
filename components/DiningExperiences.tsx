@@ -1,7 +1,12 @@
 'use client';
 
+import { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const diningOptions = [
     {
@@ -49,25 +54,54 @@ const diningOptions = [
 ];
 
 export default function DiningExperiences() {
-    return (
-        <section className="min-h-screen bg-luxury-cream py-32">
-            <div className="container-wrapper">
-                {/* Section Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-20"
-                >
-                    <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl text-luxury-black mb-6 tracking-tight">
-                        Culinary Journeys
-                    </h2>
-                    <p className="font-sans text-lg text-luxury-black/70 max-w-2xl mx-auto">
-                        Savor authentic Indian flavors in settings that celebrate our rich culinary heritage
-                    </p>
-                </motion.div>
+    const containerRef = useRef<HTMLDivElement>(null);
+    const textRef = useRef<HTMLDivElement>(null);
+    
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Parallax Text
+            gsap.to(textRef.current, {
+                yPercent: -50,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
 
+    return (
+        <section ref={containerRef} className="bg-luxury-cream">
+             {/* Header Section */}
+             <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+                 <div className="absolute inset-x-0 bottom-0 top-1/4 bg-red-900/5"> {/* Abstract Bg Shape */}</div>
+                 
+                 <div ref={textRef} className="relative z-10 text-center">
+                    <motion.h2 
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1 }}
+                        className="font-serif text-6xl md:text-[10rem] text-luxury-black/10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap select-none"
+                    >
+                        Gastronomy
+                    </motion.h2>
+                    
+                    <div className="relative z-20 px-4">
+                         <h3 className="font-serif text-4xl md:text-7xl text-luxury-black mb-4 md:mb-6">
+                            Un Piano Nel Cielo
+                         </h3>
+                         <p className="font-sans text-sm md:text-lg text-luxury-black/60 max-w-xl mx-auto uppercase tracking-milky">
+                            A culinary journey suspended between sky and sea
+                         </p>
+                    </div>
+                 </div>
+             </div>
+
+            <div className="container-wrapper pb-32">
                 {/* Dining Grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {diningOptions.map((option, index) => (

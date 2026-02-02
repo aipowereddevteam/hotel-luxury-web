@@ -1,7 +1,12 @@
 'use client';
 
+import { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
     {
@@ -39,24 +44,39 @@ const experiences = [
 ];
 
 export default function ExperiencesGrid() {
+    const headerRef = useRef<HTMLDivElement>(null);
+    const titleRef = useRef<HTMLHeadingElement>(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.fromTo(titleRef.current, 
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.5,
+                    scrollTrigger: {
+                        trigger: headerRef.current,
+                        start: 'top 80%',
+                    }
+                }
+            );
+        }, headerRef);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="min-h-screen bg-white py-32">
+        <section className="bg-white py-32">
             <div className="container-wrapper">
                 {/* Section Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-20"
-                >
-                    <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl text-luxury-black mb-6 tracking-tight">
+                <div ref={headerRef} className="text-center mb-24">
+                     <h2 ref={titleRef} className="font-serif text-5xl md:text-7xl text-luxury-black mb-6">
                         Curated Experiences
                     </h2>
-                    <p className="font-sans text-lg text-luxury-black/70 max-w-2xl mx-auto">
-                        Immerse yourself in authentic Indian traditions and create unforgettable memories
+                     <p className="font-sans text-lg text-luxury-black/60 max-w-2xl mx-auto uppercase tracking-milky">
+                        Moments that linger forever
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Experiences Grid */}
                 <div className="grid md:grid-cols-2 gap-8">
@@ -67,7 +87,7 @@ export default function ExperiencesGrid() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: index * 0.15 }}
                             viewport={{ once: true }}
-                            className="group relative overflow-hidden cursor-pointer aspect-[4/3]"
+                            className="group relative overflow-hidden cursor-pointer aspect-[4/3] rounded-sm"
                         >
                             {/* Background Image */}
                             <div className="absolute inset-0">
@@ -80,32 +100,23 @@ export default function ExperiencesGrid() {
                             </div>
 
                             {/* Gradient Overlay */}
-                            <div className={`absolute inset-0 bg-gradient-to-br ${experience.color} opacity-70 group-hover:opacity-80 transition-opacity duration-500`}></div>
+                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
 
                             {/* Content */}
-                            <div className="relative h-full flex flex-col justify-end p-8 md:p-10 text-white">
+                            <div className="relative h-full flex flex-col justify-end p-8 md:p-12 text-white">
                                 <motion.div
                                     initial={{ y: 20, opacity: 0 }}
                                     whileInView={{ y: 0, opacity: 1 }}
                                     transition={{ duration: 0.6, delay: index * 0.15 + 0.3 }}
                                     viewport={{ once: true }}
                                 >
-                                    <p className="text-sm uppercase tracking-widest mb-3 text-white/90">
+                                    <p className="text-xs uppercase tracking-[0.2em] mb-3 text-white/80">
                                         {experience.subtitle}
                                     </p>
-                                    <h3 className="font-serif text-3xl md:text-4xl lg:text-5xl mb-4">
+                                    <h3 className="font-serif text-3xl md:text-5xl mb-6 italic">
                                         {experience.title}
                                     </h3>
-                                    <p className="text-base md:text-lg text-white/90 leading-relaxed mb-6">
-                                        {experience.description}
-                                    </p>
-                                    <motion.button
-                                        whileHover={{ x: 10 }}
-                                        className="inline-flex items-center gap-2 font-sans text-sm uppercase tracking-widest border-b-2 border-white pb-1"
-                                    >
-                                        Discover More
-                                        <span>→</span>
-                                    </motion.button>
+                                    <div className="h-px w-0 group-hover:w-full bg-white transition-all duration-700 ease-out opacity-50"></div>
                                 </motion.div>
                             </div>
                         </motion.div>

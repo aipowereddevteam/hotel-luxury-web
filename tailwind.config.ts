@@ -9,13 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'luxury-cream': '#F9F9F7',
-        'luxury-black': '#1C1C1C',
-        'luxury-gold': '#D4AF37',
+        'primary': '#FFFFFF',
+        'secondary': '#F5F5F0',
+        'accent': '#D4C4B0',
+        'text-primary': '#4A4A4A',
+        'text-secondary': '#8B8B8B',
+        'dark-overlay': 'rgba(0, 0, 0, 0.4)',
+        'footer-bg': '#6B655D',
+        'dining-bg': '#5C554D',
+        // Keeping existing luxury colors for backward compatibility if needed, but updated to match new palette where possible
+        'luxury-cream': '#F5F5F0', 
+        'luxury-black': '#4A4A4A',
+        'luxury-gold': '#D4C4B0',
       },
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        sans: ['var(--font-montserrat)', 'var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'var(--font-playfair)', 'Georgia', 'serif'],
+        script: ['var(--font-great-vibes)', 'cursive'],
+        display: ['var(--font-cormorant)', 'serif'],
+        elegant: ['var(--font-cormorant)', 'serif'],
       },
       spacing: {
         '18': '4.5rem',

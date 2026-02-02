@@ -1,133 +1,98 @@
 'use client';
 
+import { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import RevealText from './RevealText';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Image from 'next/image';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function EthosSection() {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const textRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Animate vertical text letters
+            const letters = gsap.utils.toArray('.ethos-letter');
+            gsap.fromTo(letters,
+                { opacity: 0, x: 20 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    stagger: 0.08,
+                    scrollTrigger: {
+                        trigger: textRef.current,
+                        start: 'top 80%',
+                    }
+                }
+            );
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="min-h-screen bg-luxury-cream py-32">
-            <div className="container-wrapper">
-                {/* Main Grid */}
-                <div className="grid md:grid-cols-2 gap-20 mb-20">
-                    {/* Ethos Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -60 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1.2, ease: 'easeOut' }}
-                        viewport={{ once: true }}
-                    >
-                        <RevealText>
-                            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-widest mb-8 text-luxury-black uppercase">
-                                <span className="reveal-line">
-                                    <span className="reveal-line-inner elegant-underline">E t h o s</span>
-                                </span>
-                            </h2>
-                        </RevealText>
-                        <RevealText delay={200}>
-                            <div className="space-y-6 text-luxury-black/80 leading-relaxed">
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        Indian craftsmanship is our design ethos, where every thread, every carving,
-                                        and every detail tells a story of our rich heritage.
-                                    </span>
-                                </p>
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        We ensure everything about your stay reflects the soul of India, from hand-block
-                                        printed textiles adorning your room to the intricate marble inlay work that adorns
-                                        our spaces.
-                                    </span>
-                                </p>
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        Traditional architecture meets contemporary comfort. Our property is a modern
-                                        sanctuary that honors age-old design principles, where guests rediscover the
-                                        art of slow living and mindful moments.
-                                    </span>
-                                </p>
-                            </div>
-                        </RevealText>
-                    </motion.div>
+        <section ref={containerRef} className="min-h-screen bg-primary py-32 flex items-center">
+            <div className="container-wrapper w-full">
+                <div className="flex flex-col md:flex-row items-center gap-20">
+                    {/* Left: Image Placeholder */}
+                    <div className="w-full md:w-1/2 h-[70vh] bg-accent/20 relative rounded-sm overflow-hidden">
+                         <div className="absolute inset-0">
+                                 <Image
+                            src="/images/rajwada_palace_interior2.jpg"
+                            alt="Rajwada Interior"
+                            fill
+                            className="object-cover"
+                        />
+                         </div>
+                    </div>
 
-                    {/* Taste Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 60 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
-                        viewport={{ once: true }}
-                    >
-                        <RevealText delay={400}>
-                            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-widest mb-8 text-luxury-black uppercase">
-                                <span className="reveal-line">
-                                    <span className="reveal-line-inner elegant-underline">T a s t e</span>
-                                </span>
-                            </h2>
-                        </RevealText>
-                        <RevealText delay={600}>
-                            <div className="space-y-6 text-luxury-black/80 leading-relaxed">
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        Authentic Indian flavors, elevated with love. From royal Rajasthani thalis to
-                                        coastal delicacies, every dish celebrates India's culinary heritage.
-                                    </span>
-                                </p>
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        Our chefs honor traditional recipes passed down through generations, while
-                                        using locally-sourced spices, organic ingredients, and time-honored cooking
-                                        techniques.
-                                    </span>
-                                </p>
-                                <p className="text-lg reveal-line">
-                                    <span className="reveal-line-inner" style={{ fontFamily: 'var(--font-elegant)' }}>
-                                        From chai at sunrise to elaborate thalis for dinner, every meal takes you on a
-                                        culinary journey through India's regional cuisines and time-honored food traditions.
-                                    </span>
-                                </p>
-                            </div>
-                        </RevealText>
-                    </motion.div>
+                    {/* Right: Vertical Text + Description */}
+                    <div ref={textRef} className="w-full md:w-1/2 flex gap-12 items-start">
+                        {/* Vertical Text */}
+                        <div className="flex flex-col font-serif text-6xl md:text-8xl text-text-primary uppercase leading-tight select-none">
+                            {'ethos'.split('').map((char, i) => (
+                                <span key={i} className="ethos-letter block">{char}</span>
+                            ))}
+                        </div>
+
+                        {/* Description */}
+                        <div className="pt-8 max-w-sm">
+                            <motion.h3 
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                transition={{ duration: 1 }}
+                                className="font-sans text-xs uppercase tracking-[0.2em] text-text-secondary mb-6"
+                            >
+                                Design Philosophy
+                            </motion.h3>
+                            <motion.p 
+                                initial={{ opacity: 0, x: 20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 1, delay: 0.2 }}
+                                className="font-serif text-2xl text-text-primary leading-relaxed italic mb-8"
+                            >
+                                "Understated chic is our design ethos. A canvas of white, framing the spectacular colors of the coast."
+                            </motion.p>
+                            <motion.a 
+                                href="#" 
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                transition={{ duration: 1, delay: 0.4 }}
+                                className="inline-block border-b border-luxury-gold text-luxury-gold hover:text-luxury-black hover:border-luxury-black transition-colors pb-1"
+                            >
+                                Discover More
+                            </motion.a>
+                            
+                            {/* Badges */}
+                             <div className="flex gap-4 mt-12 opacity-50">
+                                <div className="w-12 h-12 rounded-full border border-text-secondary flex items-center justify-center text-[10px] text-center">GSTC</div>
+                                <div className="w-12 h-12 rounded-full border border-text-secondary flex items-center justify-center text-[10px] text-center">Virtuoso</div>
+                             </div>
+                        </div>
+                    </div>
                 </div>
-
-                {/* Amenity Icons */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: 0.4 }}
-                    viewport={{ once: true }}
-                    className="grid grid-cols-2 md:grid-cols-5 gap-8 pt-20 border-t border-luxury-black/10"
-                >
-                    <div className="text-center">
-                        <div className="text-4xl mb-3">🧘</div>
-                        <p className="font-sans text-sm uppercase tracking-wider text-luxury-black/60">
-                            Wellbeing
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="text-4xl mb-3">🏊</div>
-                        <p className="font-sans text-sm uppercase tracking-wider text-luxury-black/60">
-                            Pool
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="text-4xl mb-3">🏖️</div>
-                        <p className="font-sans text-sm uppercase tracking-wider text-luxury-black/60">
-                            Beach
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="text-4xl mb-3">🍽️</div>
-                        <p className="font-sans text-sm uppercase tracking-wider text-luxury-black/60">
-                            Concierge
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="text-4xl mb-3">⛵</div>
-                        <p className="font-sans text-sm uppercase tracking-wider text-luxury-black/60">
-                            Private Boats
-                        </p>
-                    </div>
-                </motion.div>
             </div>
         </section>
     );

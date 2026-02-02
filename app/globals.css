@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9F9F7;
-  --foreground: #1C1C1C;
+  --background: #FFFFFF;
+  --foreground: #4A4A4A;
 }
 
 @theme {
@@ -10,15 +10,26 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Luxury color palette */
-  --color-luxury-cream: #F9F9F7;
-  --color-luxury-black: #1C1C1C;
-  --color-luxury-gold: #D4AF37;
+  /* Casa Angelina Palette */
+  --color-primary: #FFFFFF;
+  --color-secondary: #F5F5F0;
+  --color-accent: #D4C4B0;
+  --color-text-primary: #4A4A4A;
+  --color-text-secondary: #8B8B8B;
+  --color-dark-overlay: rgba(0, 0, 0, 0.4);
+  --color-footer-bg: #6B655D;
+  --color-dining-bg: #5C554D;
+
+  /* Legacy mappings */
+  --color-luxury-cream: #F5F5F0;
+  --color-luxury-black: #4A4A4A;
+  --color-luxury-gold: #D4C4B0;
 
   /* Font families */
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-montserrat), var(--font-geist-sans), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-playfair), Georgia, serif;
   --font-script: var(--font-great-vibes), cursive;
+  --font-display: var(--font-cormorant), serif;
   --font-elegant: var(--font-cormorant), Georgia, serif;
 
   /* Custom spacing */
