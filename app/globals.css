@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F9F9F7;
+  --foreground: #1C1C1C;
 }
 
-@theme inline {
+@theme {
+  /* Background and foreground colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Luxury color palette */
+  --color-luxury-cream: #F9F9F7;
+  --color-luxury-black: #1C1C1C;
+  --color-luxury-gold: #D4AF37;
+
+  /* Font families */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-elegant: var(--font-cormorant), Georgia, serif;
+
+  /* Custom spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-26: 6.5rem;
+  --spacing-30: 7.5rem;
+
+  /* Letter spacing */
+  --letter-spacing-widest-plus: 0.2em;
+
+  /* Max widths */
+  --max-width-container: 1280px;
+  --max-width-7xl: 80rem;
+
+  /* Animation utilities */
+  --animation-fade-in: fade-in 0.5s ease-out forwards;
+
+  /* Section spacing */
+  --section-spacing-y: 6rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Explicit utility classes to ensure they work */
+.container-wrapper {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container-wrapper {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Section spacing - adds breathing room */
+.section-spacing {
+  margin-top: 6rem;
+  margin-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-spacing {
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-spacing {
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+  }
+}
+
+/* Line-by-line reveal animations */
+.reveal-line {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-line-inner {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-line-inner.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Staggered delay for multiple lines */
+.reveal-line:nth-child(1) .reveal-line-inner {
+  transition-delay: 0s;
+}
+
+.reveal-line:nth-child(2) .reveal-line-inner {
+  transition-delay: 0.1s;
+}
+
+.reveal-line:nth-child(3) .reveal-line-inner {
+  transition-delay: 0.2s;
+}
+
+.reveal-line:nth-child(4) .reveal-line-inner {
+  transition-delay: 0.3s;
+}
+
+.reveal-line:nth-child(5) .reveal-line-inner {
+  transition-delay: 0.4s;
+}
+
+/* Fade and slide up animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Elegant underline effect */
+.elegant-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.elegant-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-luxury-gold);
+  transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.elegant-underline.revealed::after {
+  width: 100%;
 }
